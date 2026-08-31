@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>รายละเอียดห้องพัก - HomHuen</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen p-4 md:p-8">
+
+  <div class="max-w-3xl mx-auto bg-white rounded-2xl shadow-lg overflow-hidden">
+    
+    <!-- ปุ่มย้อนกลับ -->
+    <div class="p-4 border-b border-gray-100">
+      <a href="index.html" class="inline-flex items-center text-sm font-medium text-blue-600 hover:text-blue-800 transition">
+        &larr; กลับไปหน้ารายการห้องพัก
+      </a>
+    </div>
+
+    <!-- ส่วนภาพประกอบ -->
+    <div class="relative h-64 md:h-80 bg-gray-200">
+      <img id="room-image" src="https://via.placeholder.com/800x500" alt="รูปภาพห้องพัก" class="w-full h-full object-cover">
+      <span id="room-badge" class="absolute top-4 left-4 bg-red-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow">
+        กำลังโหลด...
+      </span>
+    </div>
+
+    <!-- รายละเอียดข้อมูล -->
+    <div class="p-6 md:p-8">
+      
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b pb-6">
+        <div>
+          <h1 id="room-title" class="text-2xl md:text-3xl font-bold text-gray-800">กำลังโหลดข้อมูล...</h1>
+          <p id="room-size" class="text-gray-500 text-sm mt-1">พื้นที่: -</p>
+        </div>
+        <div>
+          <span id="room-price" class="text-2xl font-extrabold text-green-600 block">
+            -
+          </span>
+        </div>
+      </div>
+
+      <!-- รายละเอียดคำอธิบาย -->
+      <div class="my-6">
+        <h2 class="text-lg font-bold text-gray-800 mb-2">รายละเอียดห้องพัก</h2>
+        <p id="room-description" class="text-gray-600 leading-relaxed">
+          กำลังโหลดข้อมูลคำอธิบาย...
+        </p>
+      </div>
+
+      <!-- สิ่งอำนวยความสะดวก -->
+      <div class="my-6">
+        <h2 class="text-lg font-bold text-gray-800 mb-3">สิ่งอำนวยความสะดวก</h2>
+        <ul id="room-amenities" class="grid grid-cols-1 md:grid-cols-2 gap-2 text-gray-600 text-sm">
+          <!-- JS จะเพิ่มรายการที่นี่ -->
+        </ul>
+      </div>
+
+      <!-- ปุ่มติดต่อ/จองห้องพัก -->
+      <div class="mt-8 pt-6 border-t border-gray-100 flex flex-col sm:flex-row gap-3">
+        <a href="tel:02012345678" class="flex-1 bg-green-600 hover:bg-green-700 text-white font-medium py-3 rounded-xl text-center shadow transition">
+          📞 โทรติดต่อจองห้อง
+        </a>
+        <a href="index.html" class="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium py-3 rounded-xl text-center transition">
+          ดูห้องอื่นเพิ่มเติม
+        </a>
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+    // 1. คลังข้อมูลห้องพักจำลอง (Mock Data)
+    const roomsDatabase = {
+      'A04': {
+        title: 'ห้องพักสไตล์มินิมอล A04',
+        price: '2,500,000 กีบ / เดือน',
+        size: '35 m²',
+        image: 'https://via.placeholder.com/800x500?text=Room+A04',
+        description: 'ห้องพักสะอาด บรรยากาศเงียบสงบ เดินทางสะดวก เหมาะสำหรับนักศึกษาหรือคนทำงาน เฟอร์นิเจอร์ครบพร้อมเข้าอยู่',
+        amenities: ['เครื่องปรับอากาศ', 'เตียงนอน + ที่นอน 5 ฟุต', 'มีที่จอดรถรถใหญ่และรถจักรยานยนต์', 'กล้อง CCTV 24 ชั่วโมง', 'ระบบคีย์การ์ดเข้า-ออก', 'Wi-Fi ความเร็วสูง']
+      },
+      'A05': {
+        title: 'ห้องพักวิวสวน A05',
+        price: '3,800,000 กีบ / เดือน',
+        size: '35 m²',
+        image: 'https://via.placeholder.com/800x500?text=Room+A05',
+        description: 'ห้องพักชั้นบนรับลมและแสงธรรมชาติ มีระเบียงส่วนตัว ตกแต่งด้วยเฟอร์นิเจอร์บิวท์อินสวยงาม',
+        amenities: ['เครื่องปรับอากาศ', 'ตู้เย็น & ไมโครเวฟ', 'เตียงนอน 6 ฟุต', 'มีที่จอดรถ', 'กล้อง CCTV 24 ชั่วโมง', 'เครื่องทำน้ำอุ่น']
+      },
+      'A06': {
+        title: 'ห้องพักขนาดใหญ่ A06',
+        price: '4,500,000 กีบ / เดือน',
+        size: '35 m²',
+        image: 'https://via.placeholder.com/800x500?text=Room+A06',
+        description: 'ห้อง VIP กว้างขวาง มีโซนห้องนั่งเล่นแยกเป็นสัดส่วน พร้อมทีวีและโซฟา นั่งสบาย เป็นส่วนตัวสูง',
+        amenities: ['เครื่องปรับอากาศ 2 เครื่อง', 'ทีวี & โซฟา', 'ตู้เย็น & ตู้เสื้อผ้าใหญ่', 'มีที่จอดรถส่วนตัว', 'กล้อง CCTV 24 ชั่วโมง', 'เครื่องซักผ้าส่วนตัว']
+      }
+    };
+
+    // 2. อ่านค่า Parameter 'id' จาก URL (เช่น ?id=A04)
+    const urlParams = new URLSearchParams(window.location.search);
+    const roomId = urlParams.get('id');
+
+    // 3. นำข้อมูลไปแสดงบนหน้าเว็บ
+    if (roomId && roomsDatabase[roomId]) {
+      const room = roomsDatabase[roomId];
+      
+      document.getElementById('room-badge').textContent = `ห้อง ${roomId}`;
+      document.getElementById('room-title').textContent = room.title;
+      document.getElementById('room-price').textContent = room.price;
+      document.getElementById('room-size').textContent = `พื้นที่: ${room.size}`;
+      document.getElementById('room-description').textContent = room.description;
+      document.getElementById('room-image').src = room.image;
+
+      // แสดงรายการสิ่งอำนวยความสะดวก
+      const amenitiesContainer = document.getElementById('room-amenities');
+      amenitiesContainer.innerHTML = '';
+      room.amenities.forEach(item => {
+        const li = document.createElement('li');
+        li.className = 'flex items-center gap-2';
+        li.innerHTML = `<span class="text-green-500">✓</span> ${item}`;
+        amenitiesContainer.appendChild(li);
+      });
+
+    } else {
+      // กรณีไม่พบข้อมูลห้อง
+      document.getElementById('room-title').textContent = 'ไม่พบข้อมูลห้องพักนี้';
+      document.getElementById('room-badge').textContent = 'Error';
+      document.getElementById('room-description').textContent = 'กรุณาย้อนกลับไปเลือกห้องพักใหม่อีกครั้ง';
+      document.getElementById('room-price').textContent = '';
+      document.getElementById('room-size').textContent = '';
+    }
+  </script>
+
+</body>
+</html>
